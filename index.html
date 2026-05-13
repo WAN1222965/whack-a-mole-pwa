@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>打地鼠 - Whack-a-Mole</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <meta name="theme-color" content="#4CAF50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="經典打地鼠遊戲，支援 3x3 和 4x4 兩種模式">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🔨 打地鼠</h1>
+      <div id="score-board">
+        <span>分數: <strong id="score">0</strong></span>
+        <span>時間: <strong id="timer">30</strong>s</span>
+      </div>
+    </header>
+
+    <div id="mode-select">
+      <button class="mode-btn active" data-grid="3">3×3 簡單</button>
+      <button class="mode-btn" data-grid="4">4×4 困難</button>
+    </div>
+
+    <div id="game-container">
+      <div id="game-grid" class="grid-3"></div>
+    </div>
+
+    <div id="controls">
+      <button id="start-btn">開始遊戲</button>
+    </div>
+
+    <div id="game-over" class="hidden">
+      <h2>遊戲結束！</h2>
+      <p>你的分數: <strong id="final-score">0</strong></p>
+      <button id="restart-btn">再玩一次</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>

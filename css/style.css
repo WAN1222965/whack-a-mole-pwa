@@ -1,0 +1,238 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  width: 100%;
+  max-width: 500px;
+  padding: 16px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+#score-board {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+#score-board strong {
+  color: #ffd700;
+  font-size: 1.3rem;
+}
+
+#mode-select {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.mode-btn {
+  flex: 1;
+  max-width: 160px;
+  padding: 10px 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  box-shadow: 0 0 12px rgba(76,175,80,0.4);
+}
+
+#game-container {
+  background: #2d6a4f;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3);
+  margin-bottom: 16px;
+}
+
+#game-grid {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.hole {
+  position: relative;
+  background: #1b4332;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: inset 0 6px 10px rgba(0,0,0,0.6);
+  transition: transform 0.05s;
+  aspect-ratio: 1;
+}
+
+.hole:active {
+  transform: scale(0.95);
+}
+
+.mole {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle at 40% 35%, #8B4513, #5D3A1A);
+  border-radius: 50% 50% 45% 45%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  z-index: 2;
+}
+
+.mole.active {
+  display: flex;
+  animation: popUp 0.12s ease-out;
+}
+
+.mole::before {
+  content: '🐭';
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.hole.whacked .mole::before {
+  content: '💫';
+}
+
+.hole.whacked .mole {
+  animation: whack 0.15s ease-in;
+}
+
+@keyframes popUp {
+  0% { transform: translateX(-50%) translateY(100%); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes whack {
+  0% { transform: translateX(-50%) translateY(0) scale(1); }
+  50% { transform: translateX(-50%) translateY(-10%) scale(1.2); }
+  100% { transform: translateX(-50%) translateY(100%) scale(0.8); }
+}
+
+#controls {
+  margin-bottom: 12px;
+}
+
+#start-btn, #restart-btn {
+  padding: 14px 48px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#start-btn {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(245,87,108,0.4);
+}
+
+#start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245,87,108,0.5);
+}
+
+#start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#game-over {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+#game-over h2 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  color: #ffd700;
+}
+
+#game-over p {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+
+#game-over strong {
+  color: #ffd700;
+  font-size: 2rem;
+}
+
+#restart-btn {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(76,175,80,0.4);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 400px) {
+  header h1 { font-size: 1.5rem; }
+  #score-board { font-size: 0.9rem; padding: 10px 14px; }
+  .mode-btn { font-size: 0.85rem; padding: 8px 12px; }
+  .mole::before { font-size: 1.4rem; }
+}
